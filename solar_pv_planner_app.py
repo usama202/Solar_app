@@ -24,14 +24,18 @@ PANEL_CATALOG = {
 
 # --- Sidebar: API Key & Location Search ---
 with st.sidebar:
+    # --- Sidebar: API Key & Location Search ---
+
     st.header("1. Configuration")
-    default_key = st.secrets.get("GROQ_API_KEY", "") if "GROQ_API_KEY" in st.secrets else ""
-    groq_api_key = st.text_input(
-        "Groq API Key",
-        value=default_key,
-        type="password",
-        help="Get your key from console.groq.com"
-    )
+    groq_api_key = st.secrets.get("GROQ_API_KEY", "")
+    if groq_api_key:
+        st.success("Groq API key loaded securely.")
+    else:
+        groq_api_key = st.text_input(
+            "Groq API Key",
+            type="password",
+            help="Get your key from console.groq.com"
+        )
     st.caption("Model: `openai/gpt-oss-120b`")
     
     st.header("2. Location Search")
